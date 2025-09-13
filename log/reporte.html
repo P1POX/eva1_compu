@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Informe - Despliegue VM Ubuntu en Azure</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#4f46e5;--white:#f8fafc}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#071025 0%,#051224 100%);color:var(--white);margin:0;padding:32px}
+    .container{max-width:900px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);margin-bottom:16px}
+    h2{margin-top:0;color:var(--accent)}
+    ul{color:var(--muted);line-height:1.6}
+    pre{background:#020617;padding:12px;border-radius:8px;overflow:auto;color:#d1d5db}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    button{background:var(--accent);border:none;color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    footer{color:var(--muted);font-size:13px;margin-top:18px}
+    @media (max-width:600px){body{padding:16px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Informe de despliegue: VM Ubuntu 22.04 en Azure (Chile)</h1>
+        <p class="lead">Resumen, arquitectura, seguridad aplicada y conclusiones del despliegue.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>📌 Resumen Final</h2>
+      <p class="meta">Descripción breve de las acciones realizadas</p>
+      <ul>
+        <li>Se desplegó una VM <strong>Linux Ubuntu 22.04 LTS</strong> en <strong>Microsoft Azure</strong> (Región: Chile).</li>
+        <li>Conexión por <strong>SSH</strong> mediante clave privada y permisos seguros en la clave (<code>chmod 600</code>).</li>
+        <li>Actualización del sistema operativo (<code>apt update</code>).</li>
+        <li>Se habilitó el puerto <strong>80</strong> en el <strong>Network Security Group (NSG)</strong> para tráfico HTTP e instaló <strong>Apache2</strong>.</li>
+        <li>Se clonó el repositorio de la web y se sirvió con Apache.</li>
+        <li>Se resolvieron errores de conectividad: la VM inicial no tenía IP pública; se recreó la VM y se asignó correctamente la IP pública.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>📌 Arquitectura</h2>
+      <p class="meta">Componentes y diseño de la solución</p>
+      <ul>
+        <li><strong>Proveedor:</strong> Microsoft Azure.</li>
+        <li><strong>Región:</strong> Chile.</li>
+        <li><strong>Recursos:</strong> VM Ubuntu 22.04 LTS, VNet, Subred, Interfaz de red (NIC) con IP privada y IP pública, NSG.</li>
+        <li><strong>Servicios habilitados:</strong> SSH (22) para administración y HTTP (80) para la aplicación web.</li>
+        <li><strong>Aplicación:</strong> Apache sirviendo el contenido clonado desde el repositorio Git.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>📌 Seguridad aplicada</h2>
+      <p class="meta">Medidas implementadas para proteger la VM y el acceso</p>
+      <ul>
+        <li>Acceso por clave SSH, evitando autenticación por contraseña.</li>
+        <li>Permisos restrictivos en la clave privada (<code>chmod 600</code>).</li>
+        <li>NSG configurado para permitir únicamente los puertos necesarios: 22 (SSH) y 80 (HTTP).</li>
+        <li>Actualización del sistema operativo para aplicar parches y correcciones de seguridad.</li>
+        <li>Limpieza de configuraciones de red (eliminación de NICs/IPs públicas antiguas) para evitar conflictos e inconsistencias.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>📌 Conclusiones</h2>
+      <p class="meta">Observaciones finales y lecciones aprendidas</p>
+      <ul>
+        <li>El despliegue en Azure permitió montar rápidamente un servidor web funcional y accesible desde internet.</li>
+        <li>El problema principal fue la ausencia de IP pública en la VM inicial — esta configuración impide el acceso SSH/HTTP desde fuera de la red privada y provoca errores de tiempo de espera (timeout).</li>
+        <li>Recrear la VM con la configuración de red correcta (NIC e IP pública) resolvió el problema de conectividad.</li>
+        <li>Las prácticas aplicadas (SSH con clave, NSG mínimo y actualizaciones) proporcionan una base de seguridad adecuada para un entorno de producción ligero; sin embargo, para entornos más críticos se recomiendan capas adicionales (bastion, VPN, WAF, monitoreo y backup).</li>
+        <li>Próximos pasos sugeridos: habilitar HTTPS (certificado TLS), configurar backups, habilitar monitoreo y alertas (Azure Monitor), y limitar acceso SSH por IP o mediante jump host/Bastion.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
